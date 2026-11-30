@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Intel Sensor Catalog Program — engineering case study by Robin Wu">
-  <title>Intel Sensor Catalog Program | Robin Wu</title>
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Robin Wu engineering case studies: Intel Sensor Catalog Program and Physical AI Hardware Ecosystem Enablement.">
+<title>Robin Wu | Sensor Catalog & Physical AI Case Studies</title>
+<style>
     :root {
       --bg: #fff8ee;
       --surface: #fffdf9;
@@ -24,8 +24,8 @@
     .wrap { width: min(1040px, calc(100% - 42px)); margin-inline: auto; }
     header { background: var(--rust); color: #fffaf4; padding: 68px 0 58px; border-bottom: 9px solid var(--amber); }
     .kicker { color: #ffe0ae; text-transform: uppercase; font-size: 15px; letter-spacing: .16em; font-weight: 800; }
-    h1 { font-size: clamp(2.8rem, 6vw, 4.9rem); line-height: 1.05; letter-spacing: -.05em; margin: 16px 0 20px; max-width: 840px; }
-    .subhead { color: #fff1e5; font-size: clamp(1.2rem, 2.4vw, 1.5rem); max-width: 810px; margin: 0; line-height: 1.55; }
+    h1 { font-size: clamp(2.8rem, 6vw, 4.9rem); line-height: 1.05; letter-spacing: -.05em; margin: 16px 0 20px; max-width: 1000px; }
+    .subhead { color: #fff1e5; font-size: clamp(1.2rem, 2.4vw, 1.5rem); max-width: 1000px; margin: 0; line-height: 1.55; }
     .byline { margin-top: 26px; font-size: 16px; font-weight: 700; letter-spacing: .02em; }
     main { padding: 52px 0 64px; }
     .section { margin-bottom: 42px; }
@@ -64,61 +64,383 @@
       .section { margin-bottom: 36px; }
     }
     @media print { body { background: #fff; } .panel, .step, .result, .impact, .takeaway { break-inside: avoid; box-shadow: none; } }
-  </style>
+  
+
+:root{
+  --bg:#fff8ee;--surface:#fffdf9;--text:#2d2926;--muted:#635950;
+  --rust:#a84432;--amber:#e99a40;--peach:#fbe8d5;--teal:#176a65;
+  --teal-soft:#e6f0eb;--line:#e8d8c5;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:19px;line-height:1.65}
+.wrap{width:min(1040px,calc(100% - 42px));margin-inline:auto}
+header{background:var(--rust);color:#fffaf4;padding:56px 0 48px;border-bottom:9px solid var(--amber)}
+.kicker{color:#ffe0ae;text-transform:uppercase;font-size:15px;letter-spacing:.16em;font-weight:800}
+h1{font-size:clamp(2.8rem,6vw,4.8rem);line-height:1.05;letter-spacing:-.05em;margin:16px 0 20px;max-width:850px}
+.subhead{color:#fff1e5;font-size:clamp(1.2rem,2.4vw,1.5rem);max-width:1000px;margin:0;line-height:1.55}
+.byline{margin-top:20px;font-size:16px;font-weight:700;letter-spacing:.02em}
+main{padding:49px 0 60px}.section{margin-bottom:47px}
+h2{display:flex;gap:14px;align-items:center;margin:0 0 17px;font-size:clamp(1.7rem,3.5vw,2.25rem);line-height:1.2;color:var(--rust);letter-spacing:-.025em}
+.num{width:39px;height:39px;flex:0 0 39px;display:inline-grid;place-items:center;border-radius:50%;background:var(--amber);color:#36261a;font-size:17px;letter-spacing:0}
+h3{font-size:1.42rem;line-height:1.25;margin:0 0 14px;color:var(--rust)}
+p{margin:0 0 14px}p:last-child{margin:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:25px 29px;box-shadow:0 5px 18px rgba(92,55,31,.045)}
+.panel+.panel{margin-top:16px}.intro-note{color:var(--muted);margin:0 0 18px;font-size:16px}
+.small-note{font-size:15px;color:var(--muted);line-height:1.55;margin-top:13px}
+.chart{display:grid;gap:12px}
+.bar-row{display:grid;grid-template-columns:180px minmax(0,1fr) 116px;align-items:center;gap:15px;min-height:49px}
+.bar-name,.bar-value,.range-label{min-width:0;display:flex;flex-direction:column;gap:0;line-height:1.35}
+.bar-name strong,.range-label b{font-size:16px}.bar-name span,.range-label span{font-size:13px;color:var(--muted);line-height:1.4;margin-top:3px}
+.bar-track,.mini-track,.range-track{background:#f3e8da;border-radius:999px;overflow:hidden;height:18px}
+.bar-fill{height:100%;border-radius:999px;min-width:2px}
+.bar-value{text-align:right;font-size:17px;white-space:nowrap;line-height:1.4}.bar-value small{font-size:12px;color:var(--muted);white-space:normal}
+.section-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.gpu-head{margin-bottom:12px;color:var(--muted);font-size:15px}
+.mini-row{margin-bottom:15px}.mini-row:last-child{margin-bottom:0}
+.mini-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px;margin-bottom:7px}
+.mini-head span{font-size:15px;color:var(--muted)}
+.mini-track{height:15px}.mini-track span{display:block;height:100%;border-radius:999px}
+.gpu-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gpu-card{border-radius:11px;background:var(--peach);padding:15px 13px;min-width:0}
+.gpu-card .name{font-size:14px;font-weight:750;line-height:1.35;margin-bottom:9px}
+.gpu-card .metric{display:block;color:var(--rust);font-size:1.6rem;line-height:1.1;font-weight:800;letter-spacing:-.035em;margin-bottom:3px}
+.gpu-card .unit{font-size:12px;color:var(--muted);line-height:1.4}
+.ai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ai-card{border-radius:15px;background:var(--surface);border:1px solid var(--line);padding:22px 22px 19px;min-width:0}
+.ai-card .tag{display:block;color:var(--teal);text-transform:uppercase;letter-spacing:.08em;font-size:13px;font-weight:850;margin-bottom:8px}
+.ai-card h3{font-size:1.3rem;margin:0 0 11px}
+.ai-card .big{font-weight:800;letter-spacing:-.035em;font-size:2.5rem;color:var(--rust);line-height:1.1}
+.ai-card .unitline{font-size:13px;color:var(--muted);line-height:1.5;margin-top:8px;margin-bottom:13px}
+.ai-card .mini-head{font-size:14px;margin-top:10px}
+.ai-card .mini-track{height:13px}
+.ai-card .source-note{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.45}
+.memory-panel .chart{margin-top:17px}
+.unknown-track{background:repeating-linear-gradient(120deg,#f1e5d7 0 7px,#fbf6ed 7px 14px)}
+.range-axis,.range-row{display:grid;grid-template-columns:155px minmax(0,1fr) 97px;align-items:center;gap:15px}
+.range-axis{font-size:12px;color:var(--muted);margin:7px 0 14px}.range-ticks{display:flex;justify-content:space-between}
+.range-chart{display:grid;gap:17px}
+.range-track{height:17px;position:relative;overflow:visible;background:#f3e8da}
+.range-band{position:absolute;top:0;height:100%;border-radius:100px;opacity:.93}
+.range-track i{position:absolute;top:-4px;height:25px;width:3px;transform:translateX(-1.5px);border-radius:4px}
+.range-value{font-size:15px;font-weight:800;text-align:right;white-space:nowrap}
+.table-scroll{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:#fffdf9}
+.interface-table{width:100%;border-collapse:collapse;min-width:1000px;table-layout:fixed;text-align:left;font-size:15px;line-height:1.5}
+.interface-table th,.interface-table td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:16px 12px;vertical-align:top;word-break:normal;overflow-wrap:anywhere}
+.interface-table tr:last-child td,.interface-table tr:last-child th{border-bottom:0}
+.interface-table th:last-child,.interface-table td:last-child{border-right:0}
+.interface-table thead th{background:var(--peach);color:var(--text);font-size:15px;line-height:1.3;font-weight:800}
+.interface-table thead th small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.interface-table thead th:first-child{width:148px}
+.interface-table tbody th{background:#fff4e6;color:var(--rust);font-size:15px;line-height:1.35;font-weight:800;position:sticky;left:0;z-index:1}
+.interface-table td{font-size:14px}.interface-table tr:nth-child(even) td{background:#fffaf4}
+.brand-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.takeaway{padding:29px 30px;background:#30302d;color:#fffaf3;border-radius:15px}
+.takeaway h2{color:#ffd495;margin-bottom:12px}.takeaway p{font-size:1.08em;line-height:1.6}
+footer{border-top:1px solid var(--line);color:var(--muted);padding:24px 0 34px;font-size:15px}
+
+/* Case-study context, adapted to match the supplied Intel case-study reference */
+.challenge{border-left:7px solid var(--amber)}
+/* Five-step workflow matching the Intel Sensor Catalog case-study design */
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--peach);border-radius:11px;padding:19px;min-width:0}
+.step-n{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;color:#fff;background:var(--rust);font-size:16px;font-weight:800}
+.step p{margin:0}
+.step strong{display:block;color:var(--rust);margin-bottom:5px}
+.step:last-child{grid-column:1/-1}
+.audience{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.chip{display:inline-block;background:var(--teal-soft);color:var(--teal);border:1px solid #bcd6cd;border-radius:100px;font-size:18px;font-weight:750;padding:9px 17px}
+.outcomes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.result,.impact{padding:29px;border-radius:15px}
+.result{background:var(--peach);border-top:7px solid var(--amber)}
+.impact{background:var(--teal);color:#fffdfa;border-top:7px solid #f2bf70}
+.result h3{color:var(--rust)}.impact h3{color:#fff5dc}
+@media(max-width:760px){
+  body{font-size:18px}header{padding:45px 0 42px}main{padding-top:35px}
+  .wrap{width:min(100% - 28px,1040px)}.panel,.takeaway{padding:20px}
+  .section{margin-bottom:35px}.section-row,.ai-grid,.outcomes,.steps{grid-template-columns:1fr}
+  .result,.impact{padding:21px}
+  .chip{font-size:16px}
+  .bar-row{grid-template-columns:108px minmax(0,1fr) 96px;gap:8px}
+  .bar-name strong{font-size:13px}.bar-name span{font-size:11px}
+  .bar-value{font-size:14px}.bar-value small{font-size:10px}
+  .gpu-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .gpu-card{padding:12px 9px}.gpu-card .name{font-size:12px}.gpu-card .metric{font-size:1.4rem}.gpu-card .unit{font-size:11px}
+  .range-axis,.range-row{grid-template-columns:103px minmax(0,1fr) 75px;gap:8px}
+  .range-label b{font-size:13px}.range-label span{font-size:10px}
+  .range-value{font-size:12px}.range-axis{font-size:10px}
+}
+@media(max-width:400px){.gpu-cards{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:95px minmax(0,1fr) 79px}.bar-name strong{font-size:12px}.bar-value{font-size:12px}}
+@media print{body{background:white}.panel,.ai-card,.result,.impact,.takeaway{break-inside:avoid;box-shadow:none}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}.interface-table{min-width:0;font-size:12px}.interface-table th,.interface-table td{font-size:11px;padding:7px}}
+
+
+/* Only added navigation and section-connectors; original sections remain intact. */
+body { margin: 0; }
+.bookmark-navigation { position: sticky; top: 0; z-index: 100; background: #fffdf9; border-bottom: 2px solid #e8d8c5; box-shadow: 0 2px 12px rgba(55, 36, 24, .07); }
+.bookmark-inner { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; padding-top: 12px; padding-bottom: 12px; }
+.nav-label { color: #635950; font-size: 16px; font-weight: 750; }
+.nav-separator { color: #a84432; padding-inline: 6px; }
+.bookmark-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.bookmark-links a { display: inline-block; padding: 9px 19px; background: #fbe8d5; color: #a84432; border: 1px solid #e8b881; border-radius: 12px 12px 4px 4px; font-weight: 800; text-decoration: none; font-size: 17px; line-height: 1.3; }
+.bookmark-links a:hover, .bookmark-links a:focus-visible { background: #176a65; color: #fff; border-color: #176a65; }
+.case-page { scroll-margin-top: 88px; }
+.case-page + .case-page { border-top: 15px solid #e99a40; }
+.case-page > header { scroll-margin-top: 88px; }
+.original-main { padding: 52px 0 64px; }
+#physical-ai .original-main { padding: 49px 0 60px; }
+#sensor-catalog header { padding: 68px 0 58px; }
+#physical-ai header { padding: 56px 0 48px; }
+#sensor-catalog header h1 { max-width: 1000px; font-size: clamp(2.8rem, 6vw, 4.9rem); }
+#sensor-catalog .action-lead { font-size: 1.13em; margin-bottom: 22px; }
+#sensor-catalog .fineprint { font-size: 15px; color: #635950; margin-top: 17px; }
+#sensor-catalog .takeaway p { font-size: 1.12em; max-width: 910px; }
+#sensor-catalog .step strong { display: inline; color: inherit; margin: 0; }
+#sensor-catalog .step:last-child { grid-column: auto; }
+#sensor-catalog .section { margin-bottom: 42px; }
+@media(max-width:760px) {
+ .bookmark-inner { align-items: flex-start; flex-direction: column; }
+ .bookmark-navigation { position: relative; }
+ .bookmark-links { width: 100%; }
+ .bookmark-links a { flex: 1; text-align: center; padding: 10px 8px; }
+ .case-page { scroll-margin-top: 0; }
+ #sensor-catalog header, #physical-ai header { padding: 48px 0 45px; }
+ .original-main, #physical-ai .original-main { padding-top: 35px; }
+}
+@media print { .bookmark-navigation { display: none; } .case-page { break-before: page; } .case-page:first-of-type { break-before: auto; } }
+
+/* Added introduction only; original case-study styles and content are unchanged. */
+.profile-intro { padding: 37px 0 40px; background: #fff8ee; border-bottom: 1px solid #e8d8c5; }
+.profile-intro .intro-card { background: #fffdf9; border: 1px solid #e8d8c5; border-left: 7px solid #e99a40; border-radius: 15px; padding: 27px 31px; }
+.profile-intro .intro-kicker { display: block; color: #176a65; text-transform: uppercase; letter-spacing: .11em; font-weight: 800; font-size: 14px; margin-bottom: 6px; }
+.profile-intro h2 { display: block; color: #a84432; font-size: clamp(1.9rem, 3.5vw, 2.45rem); margin: 0 0 10px; }
+.profile-intro .intro-lead { font-size: 1.13em; line-height: 1.6; margin-bottom: 18px; }
+</style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <div class="kicker">Engineering Case Study · Ecosystem Enablement</div>
-      <h1>Intel Sensor Catalog Program</h1>
-      <p class="subhead">Helping sensor vendors enable solutions on Intel architecture — and helping PC OEMs/ODMs evaluate sensing function/compatibility in project design.</p>
-      <div class="byline">Robin Wu · Platform &amp; Ecosystem Engineering</div>
+<nav class="bookmark-navigation" aria-label="Case study bookmarks">
+<div class="wrap bookmark-inner">
+<span class="nav-label">Robin Wu <span class="nav-separator">/</span> Engineering Case Studies</span>
+<div class="bookmark-links">
+<a href="#sensor-catalog">Sensor Catalog</a>
+<a href="#physical-ai">Physical AI</a>
+</div>
+</div>
+</nav>
+<section class="profile-intro" aria-labelledby="intro-title">
+  <div class="wrap">
+    <div class="intro-card">
+      <span class="intro-kicker">Professional Introduction</span>
+      <h2 id="intro-title">Robin Wu</h2>
+      <p class="intro-lead">I’m a platform and ecosystem enablement expert with over 20 years of experience in PC architecture and embedded systems. I also play a technical architect of platform engineering, hardware vendors, and global OEMs and ODMs, helping turn early proof-of-concept technologies into project design-in/design-win. Specifically, I focus on sensing technology enablement, peripheral integration, and customer-facing technical leadership to bring complex platforms to market.</p>
     </div>
-  </header>
-  <main class="wrap">
-    <section class="section" aria-labelledby="challenge-title">
-      <h2 id="challenge-title"><span class="num">1</span>Challenge</h2>
-      <div class="panel challenge">
-        <p>PC OEM/ODM had to invest a lot of resource in selecting suitable sensing solution and driving sensor vendors to pass each OEM/ODM proprietary certification requirements.</p>
-      </div>
-    </section>
-    <section class="section" aria-labelledby="action-title">
-      <h2 id="action-title"><span class="num">2</span>What I Did</h2>
-      <div class="panel">
-        <p class="action-lead"><strong>I designed the Intel Sensor Catalog Program</strong> to support sensor vendors developing their products on Intel architecture and to simplify sensor evaluation for PC customers.</p>
-        <div class="steps">
-          <div class="step"><span class="step-n">01</span><p>Collaborated with <strong>AAEON</strong> to develop an Intel reference board for enabling various sensor functions.</p></div>
-          <div class="step"><span class="step-n">02</span><p>Reviewed OEM/ODM proprietary certification requirements and worked with <strong>Intel Sensor R&amp;D</strong> to deliver development documentation and certification rules.</p></div>
-          <div class="step"><span class="step-n">03</span><p>Established and managed vendor collaboration processes covering <strong>technical requirements, certification, and classification</strong>.</p></div>
-          <div class="step"><span class="step-n">04</span><p>Regularly organized <strong>training, workshops, and demonstrations</strong> to support vendor and ecosystem enablement.</p></div>
-        </div>
-      </div>
-    </section>
-    <section class="section" aria-labelledby="audience-title">
-      <h2 id="audience-title"><span class="num">3</span>For Whom</h2>
-      <div class="panel audience"><span class="chip">PC OEMs / ODMs</span><span class="chip">Sensor Vendors</span></div>
-    </section>
-    <section class="section" aria-labelledby="outcomes-title">
-      <h2 id="outcomes-title"><span class="num">4</span>Results &amp; Impact</h2>
-      <div class="outcomes">
-        <div class="result">
-          <h3>Results · What Was Delivered</h3>
-          <p>Built a sensor catalog to support PC OEM/ODM <strong>BOM/AVL selection</strong> of sensing solutions compatible with Intel platforms.</p>
-          <p>Updated the catalog for <strong>each Intel SoC generation</strong>.</p>
-        </div>
-        <div class="impact">
-          <h3>Impact · Why It Mattered</h3>
-          <p>Lowered the integration barriers for third-party sensor solutions on Intel architecture.</p>
-          <p>Strengthened Intel SoC competitiveness in PC OEM/ODM platform selection and business opportunities.</p>
-        </div>
-      </div>
-    </section>
-    <section class="takeaway" aria-labelledby="lesson-title">
-      <h2 id="lesson-title">Key Lesson Learned</h2>
-      <p>Building a scalable ecosystem requires more than enabling individual sensors. <strong>Reusable reference hardware, clear certification criteria, structured vendor processes, and ongoing partner education</strong> help turn diverse third-party solutions into practical choices for PC manufacturers.</p>
-    </section>
-    <p class="fineprint">Impact statements describe the program's intended business value; no numerical adoption or revenue results were provided.</p>
-  </main>
-  <footer><div class="wrap">Robin Wu · Intel Sensor Catalog Program</div></footer>
+  </div>
+</section>
+<section class="case-page" id="sensor-catalog" aria-label="Intel Sensor Catalog Program">
+<header>
+<div class="wrap">
+<div class="kicker">Engineering Case Study · Ecosystem Enablement</div>
+<h1>Intel Sensor Catalog Program</h1>
+<p class="subhead">Helping sensor vendors enable solutions on Intel architecture — and helping PC OEMs/ODMs evaluate sensing function/compatibility in project design.</p>
+<div class="byline">Robin Wu · Platform &amp; Ecosystem Engineering</div>
+</div>
+</header>
+<div class="wrap original-main">
+<section aria-labelledby="sensor-challenge-title" class="section">
+<h2 id="sensor-challenge-title"><span class="num">1</span>Challenge</h2>
+<div class="panel challenge">
+<p>PC OEM/ODM had to invest a lot of resource in selecting suitable sensing solution and driving sensor vendors to pass each OEM/ODM proprietary certification requirements.</p>
+</div>
+</section>
+<section aria-labelledby="sensor-action-title" class="section">
+<h2 id="sensor-action-title"><span class="num">2</span>What I Did</h2>
+<div class="panel">
+<p class="action-lead"><strong>I designed the Intel Sensor Catalog Program</strong> to support sensor vendors developing their products on Intel architecture and to simplify sensor evaluation for PC customers.</p>
+<div class="steps">
+<div class="step"><span class="step-n">01</span><p>Collaborated with <strong>AAEON</strong> to develop an Intel reference board for enabling various sensor functions.</p></div>
+<div class="step"><span class="step-n">02</span><p>Reviewed OEM/ODM proprietary certification requirements and worked with <strong>Intel Sensor R&amp;D</strong> to deliver development documentation and certification rules.</p></div>
+<div class="step"><span class="step-n">03</span><p>Established and managed vendor collaboration processes covering <strong>technical requirements, certification, and classification</strong>.</p></div>
+<div class="step"><span class="step-n">04</span><p>Regularly organized <strong>training, workshops, and demonstrations</strong> to support vendor and ecosystem enablement.</p></div>
+</div>
+</div>
+</section>
+<section aria-labelledby="sensor-audience-title" class="section">
+<h2 id="sensor-audience-title"><span class="num">3</span>For Whom</h2>
+<div class="panel audience"><span class="chip">PC OEMs / ODMs</span><span class="chip">Sensor Vendors</span></div>
+</section>
+<section aria-labelledby="sensor-outcomes-title" class="section">
+<h2 id="sensor-outcomes-title"><span class="num">4</span>Results &amp; Impact</h2>
+<div class="outcomes">
+<div class="result">
+<h3>Results · What Was Delivered</h3>
+<p>Built a sensor catalog to support PC OEM/ODM <strong>BOM/AVL selection</strong> of sensing solutions compatible with Intel platforms.</p>
+<p>Updated the catalog for <strong>each Intel SoC generation</strong>.</p>
+</div>
+<div class="impact">
+<h3>Impact · Why It Mattered</h3>
+<p>Lowered the integration barriers for third-party sensor solutions on Intel architecture.</p>
+<p>Strengthened Intel SoC competitiveness in PC OEM/ODM platform selection and business opportunities.</p>
+</div>
+</div>
+</section>
+<section aria-labelledby="sensor-lesson-title" class="takeaway">
+<h2 id="sensor-lesson-title">Key Lesson Learned</h2>
+<p>Building a scalable ecosystem requires more than enabling individual sensors. <strong>Reusable reference hardware, clear certification criteria, structured vendor processes, and ongoing partner education</strong> help turn diverse third-party solutions into practical choices for PC manufacturers.</p>
+</section>
+<p class="fineprint">Impact statements describe the program's intended business value; no numerical adoption or revenue results were provided.</p>
+</div>
+</section>
+<section class="case-page" id="physical-ai" aria-label="Physical AI Hardware Ecosystem Enablement">
+<header><div class="wrap">
+<div class="kicker">Engineering Case Study · Ecosystem Enablement</div>
+<h1>Physical AI Hardware Ecosystem Enablement</h1>
+<p class="subhead">Addressing Physical AI hardware ecosystem challenges through competitive benchmarking, customer and vendor engagement, and cross-functional engineering collaboration to develop proposals and report resource planning.</p>
+<div class="byline">Robin Wu · Platform &amp; Ecosystem Engineering</div>
+</div></header>
+<div class="wrap original-main">
+<!-- Engineering case-study context -->
+<section aria-labelledby="physical-challenge-title" class="section">
+<h2 id="physical-challenge-title"><span class="num">1</span>Challenge</h2>
+<div class="panel challenge">
+<p>Unlike the traditional PC market, Physical AI presents fundamentally different business models and more diverse hardware customization requirements. These differences challenge the ecosystem enablement team to redefine its enablement strategy and establish incentives for third-party vendors to align their solutions with our platform architecture.</p>
+</div>
+</section>
+<section aria-labelledby="physical-action-title" class="section">
+<h2 id="physical-action-title"><span class="num">2</span>What I Did</h2>
+<div class="panel">
+<div class="steps">
+<div class="step"><span aria-hidden="true" class="step-n">01</span><p><strong>Competitive Analysis</strong>Compared with 5 Physical AI hardware platforms to identify architectural differences, competitive gaps, and ecosystem opportunities.</p></div>
+<div class="step"><span aria-hidden="true" class="step-n">02</span><p><strong>Customer Engagement</strong>Met with customers to gather feedback on hardware requirements, customization needs, and platform expectations.</p></div>
+<div class="step"><span aria-hidden="true" class="step-n">03</span><p><strong>Vendor Collaboration</strong>Engaged third-party hardware vendors to understand integration challenges, technical barriers, and potential ecosystem incentives.</p></div>
+<div class="step"><span aria-hidden="true" class="step-n">04</span><p><strong>Engineering Alignment</strong>Consolidated data to define proposal and collaborated with engineering teams to assess feasibility and resource needs.</p></div>
+<div class="step"><span aria-hidden="true" class="step-n">05</span><p><strong>Management Proposal</strong>Presented a strategic proposal to managers, highlighting recommended actions, technical priorities, and resource requirements.</p></div>
+</div>
+</div>
+</section>
+<section aria-labelledby="physical-audience-title" class="section">
+<h2 id="physical-audience-title"><span class="num">3</span>For Whom</h2>
+<div class="panel audience"><span class="chip">Ecosystem Enabling Group Management</span></div>
+</section>
+<section aria-labelledby="physical-outcomes-title" class="section">
+<h2 id="physical-outcomes-title"><span class="num">4</span>Results &amp; Impact</h2>
+<div class="outcomes">
+<div class="result">
+<h3>Results · What Was Delivered</h3>
+<p>Delivered a <strong>Physical AI hardware enabling proposal</strong> and align functions with our platform roadmap design.</p>
+</div>
+<div class="impact">
+<h3>Impact · Why It Mattered</h3>
+<p>Influenced management's <strong>resource-building priorities</strong> for Physical AI hardware ecosystem enablement.</p>
+</div>
+</div>
+</section>
+<section aria-labelledby="physical-compute-title" class="section">
+<h2 id="physical-compute-title"><span class="num">5</span>CPU &amp; GPU</h2>
+<div class="panel">
+<h3>CPU core count</h3>
+<p class="intro-note">Number of advertised CPU cores. Core count is not a cross-architecture CPU performance benchmark.</p>
+<div aria-label="CPU core counts by platform" class="chart" role="list"><div class="bar-row" role="listitem"><div class="bar-name"><strong>Thor T5000</strong><span>Arm Neoverse-V3AE</span></div><div class="bar-body"><div class="bar-track"><div class="bar-fill" style="width:77.78%;background:#a84432"></div></div></div><div class="bar-value"><strong>14 cores</strong></div></div>
+<div class="bar-row" role="listitem"><div class="bar-name"><strong>AGX Orin</strong><span>Arm Cortex-A78AE</span></div><div class="bar-body"><div class="bar-track"><div class="bar-fill" style="width:66.67%;background:#c86d4c"></div></div></div><div class="bar-value"><strong>12 cores</strong></div></div>
+<div class="bar-row" role="listitem"><div class="bar-name"><strong>AMD X199</strong><span>Zen 5 · 32 threads</span></div><div class="bar-body"><div class="bar-track"><div class="bar-fill" style="width:88.89%;background:#176a65"></div></div></div><div class="bar-value"><strong>16 cores</strong></div></div>
+<div class="bar-row" role="listitem"><div class="bar-name"><strong>Intel Core Ultra 3</strong><span>4P + 8E + 4 LP-E</span></div><div class="bar-body"><div class="bar-track"><div class="bar-fill" style="width:88.89%;background:#d79638"></div></div></div><div class="bar-value"><strong>16 cores</strong></div></div>
+<div class="bar-row" role="listitem"><div class="bar-name"><strong>IQ-10800</strong><span>Qualcomm Oryon</span></div><div class="bar-body"><div class="bar-track"><div class="bar-fill" style="width:100.00%;background:#527b73"></div></div></div><div class="bar-value"><strong>18 cores</strong></div></div></div>
+</div>
+<div class="panel">
+<h3>GPU architecture &amp; native execution units</h3>
+<p class="intro-note">CUDA cores, Radeon CUs, Xe cores, and Adreno GPU counts are different hardware units. Only the two CUDA-core bars share a directly comparable unit.</p>
+<div class="section-row">
+<div>
+<p class="gpu-head"><strong>NVIDIA CUDA cores</strong> · within NVIDIA only</p>
+<div class="mini-row"><div class="mini-head"><b>Thor T5000</b><span>2,560 CUDA cores</span></div><div class="mini-track"><span style="width:100.00%;background:#a84432"></span></div></div><div class="mini-row"><div class="mini-head"><b>AGX Orin</b><span>2,048 CUDA cores</span></div><div class="mini-track"><span style="width:80.00%;background:#c86d4c"></span></div></div>
+</div>
+<div aria-label="Other GPU configurations" class="gpu-cards">
+<div class="gpu-card"><div class="name">AMD Radeon</div><span class="metric">40</span><div class="unit">compute units</div></div>
+<div class="gpu-card"><div class="name">Intel Arc B390</div><span class="metric">12</span><div class="unit">Xe cores</div></div>
+<div class="gpu-card"><div class="name">Qualcomm Adreno</div><span class="metric">2</span><div class="unit">integrated GPUs</div></div>
+</div>
+</div>
+<p class="small-note">GPU families: Thor — Blackwell; Orin — Ampere; AMD — Radeon; Intel — Arc B390; Qualcomm — dual Adreno. A shared GPU throughput benchmark is not included in the source workbook.</p>
+</div>
+</section>
+<section aria-labelledby="physical-ai-title" class="section">
+<h2 id="physical-ai-title"><span class="num">6</span>AI Performance</h2>
+<p class="intro-note">Vendor-advertised peak compute, separated by numerical precision and reporting scope. There is <strong>no valid common ranking</strong> across these groups.</p>
+<div class="ai-grid">
+<article class="ai-card">
+<span class="tag">FP4 Sparse · GPU</span>
+<h3>Jetson Thor</h3><div class="big">2,070</div>
+<div class="unitline">TFLOPS · Blackwell Tensor Cores</div>
+<div class="mini-track"><span style="width:100%;background:#a84432"></span></div>
+<p class="source-note">FP4 sparse throughput. Not directly comparable with INT8 TOPS.</p>
+</article>
+<article class="ai-card">
+<span class="tag">INT8 Sparse · Different scope</span>
+<h3>Orin / Dragonwing</h3>
+<div class="mini-row"><div class="mini-head"><b>AGX Orin</b><span>275 TOPS</span></div><div class="mini-track"><span style="width:39.29%;background:#c86d4c"></span></div></div><div class="mini-row"><div class="mini-head"><b>Dragonwing IQ10</b><span>700 TOPS</span></div><div class="mini-track"><span style="width:100.00%;background:#527b73"></span></div></div>
+<p class="source-note">Orin: combined AI rating. Dragonwing: dedicated NPU; 350 dense INT8 TOPS. Bars depict reported peaks, not identical workloads.</p>
+</article>
+<article class="ai-card">
+<span class="tag">System TOPS · Marketing peaks</span>
+<h3>AMD / Intel</h3>
+<div class="mini-row"><div class="mini-head"><b>AMD X100</b><span>126 TOPS</span></div><div class="mini-track"><span style="width:70.00%;background:#176a65"></span></div></div><div class="mini-row"><div class="mini-head"><b>Intel Series 3</b><span>180 TOPS</span></div><div class="mini-track"><span style="width:100.00%;background:#d79638"></span></div></div>
+<p class="source-note">AMD: up to 126 TOPS (X100 family). Intel: up to 180 TOPS (overall platform). Neither is a standalone NPU score.</p>
+</article>
+</div>
+</section>
+<section aria-labelledby="physical-memory-title" class="section">
+<h2 id="physical-memory-title"><span class="num">7</span>Memory &amp; Power</h2>
+<div class="panel memory-panel">
+<h3>Memory capacity</h3>
+<p class="intro-note">Module-installed memory for NVIDIA, and available / specified system configurations for other platforms.</p>
+<div aria-label="Memory capacity in GB" class="chart" role="list"><div class="bar-row" role="listitem"><div class="bar-name"><strong>Thor T5000</strong><span>integrated module</span></div><div class="bar-body"><div class="bar-track"><div class="bar-fill" style="width:100.00%;background:#a84432"></div></div></div><div class="bar-value"><strong>128 GB</strong></div></div>
+<div class="bar-row" role="listitem"><div class="bar-name"><strong>AGX Orin</strong><span>integrated module</span></div><div class="bar-body"><div class="bar-track"><div class="bar-fill" style="width:50.00%;background:#c86d4c"></div></div></div><div class="bar-value"><strong>64 GB</strong></div></div>
+<div class="bar-row" role="listitem"><div class="bar-name"><strong>AMD X199</strong><span>OEM-dependent</span></div><div class="bar-body"><div class="bar-track unknown-track"></div></div><div class="bar-value"><strong>Not fixed</strong><small>RAM set by OEM</small></div></div>
+<div class="bar-row" role="listitem"><div class="bar-name"><strong>Intel Core Ultra 3</strong><span>up to, OEM-dependent</span></div><div class="bar-body"><div class="bar-track"><div class="bar-fill" style="width:75.00%;background:#d79638"></div></div></div><div class="bar-value"><strong>96 GB</strong></div></div>
+<div class="bar-row" role="listitem"><div class="bar-name"><strong>IQ-10800</strong><span>64 GB SKU; 32 GB also available</span></div><div class="bar-body"><div class="bar-track"><div class="bar-fill" style="width:50.00%;background:#527b73"></div></div></div><div class="bar-value"><strong>64 GB</strong></div></div></div>
+<p class="small-note">Qualcomm: 64GB SKU shown (32GB option also available); its architecture's “up to 128GB” is not installed memory. AMD capacity is OEM-dependent.</p>
+</div>
+<div class="panel memory-panel">
+<h3>Memory bandwidth</h3>
+<p class="intro-note">GB/s. AMD and Intel are theoretical estimates; Qualcomm is an architecture-level figure.</p>
+<div aria-label="Memory bandwidth in gigabytes per second" class="chart" role="list"><div class="bar-row" role="listitem"><div class="bar-name"><strong>Thor T5000</strong><span>vendor specified</span></div><div class="bar-body"><div class="bar-track"><div class="bar-fill" style="width:97.50%;background:#a84432"></div></div></div><div class="bar-value"><strong>273 GB/s</strong></div></div>
+<div class="bar-row" role="listitem"><div class="bar-name"><strong>AGX Orin</strong><span>vendor specified</span></div><div class="bar-body"><div class="bar-track"><div class="bar-fill" style="width:73.14%;background:#c86d4c"></div></div></div><div class="bar-value"><strong>204.8 GB/s</strong></div></div>
+<div class="bar-row" role="listitem"><div class="bar-name"><strong>AMD X199</strong><span>theoretical estimate</span></div><div class="bar-body"><div class="bar-track"><div class="bar-fill" style="width:97.50%;background:#176a65"></div></div></div><div class="bar-value"><strong>273 GB/s</strong></div></div>
+<div class="bar-row" role="listitem"><div class="bar-name"><strong>Intel Core Ultra 3</strong><span>theoretical estimate</span></div><div class="bar-body"><div class="bar-track"><div class="bar-fill" style="width:55.00%;background:#d79638"></div></div></div><div class="bar-value"><strong>154 GB/s</strong></div></div>
+<div class="bar-row" role="listitem"><div class="bar-name"><strong>IQ-10800</strong><span>architecture: &gt;270 GB/s</span></div><div class="bar-body"><div class="bar-track"><div class="bar-fill" style="width:96.43%;background:#527b73"></div></div></div><div class="bar-value"><strong>&gt;270 GB/s</strong></div></div></div>
+</div>
+<div class="panel">
+<h3>Published power ratings</h3>
+<p class="intro-note">Wattage bands show published endpoints, <strong>not</strong> a directly comparable measured power consumption range.</p>
+<div aria-hidden="true" class="range-axis"><span></span><div class="range-ticks"><span>0</span><span>35</span><span>70</span><span>105</span><span>140 W</span></div><span></span></div>
+<div aria-label="Published power endpoints" class="range-chart" role="list"><div class="range-row"><div class="range-label"><b>Thor T5000</b><span>Module selectable</span></div><div class="range-track"><span class="range-band" style="left:28.571%;width:64.286%;background:#a84432"></span><i style="left:28.571%;background:#a84432"></i><i style="left:92.857%;background:#a84432"></i></div><div class="range-value">40–130 W</div></div>
+<div class="range-row"><div class="range-label"><b>AGX Orin</b><span>Module selectable</span></div><div class="range-track"><span class="range-band" style="left:10.714%;width:32.143%;background:#c86d4c"></span><i style="left:10.714%;background:#c86d4c"></i><i style="left:42.857%;background:#c86d4c"></i></div><div class="range-value">15–60 W</div></div>
+<div class="range-row"><div class="range-label"><b>AMD X199</b><span>cTDP; 55 W default</span></div><div class="range-track"><span class="range-band" style="left:32.143%;width:53.571%;background:#176a65"></span><i style="left:32.143%;background:#176a65"></i><i style="left:85.714%;background:#176a65"></i></div><div class="range-value">45–120 W</div></div>
+<div class="range-row"><div class="range-label"><b>Intel Core Ultra 3</b><span>Base / max turbo</span></div><div class="range-track"><span class="range-band" style="left:17.857%;width:39.286%;background:#d79638"></span><i style="left:17.857%;background:#d79638"></i><i style="left:57.143%;background:#d79638"></i></div><div class="range-value">25–80 W</div></div>
+<div class="range-row"><div class="range-label"><b>IQ-10800</b><span>No public comparable TDP</span></div><div class="range-track unknown-track"></div><div class="range-value">N/A</div></div></div>
+<p class="small-note">Thor / Orin: module power modes. AMD: configurable TDP. Intel: base vs. maximum turbo rating. Comparable public Qualcomm IQ10 TDP is not specified in the supplied data.</p>
+</div>
+</section>
+<section aria-labelledby="physical-interface-title" class="section">
+<h2 id="physical-interface-title"><span class="num">8</span>Hardware Interfaces</h2>
+<p class="intro-note">Module / SoC-level interface capabilities. Actual ports and available lanes depend on the carrier board, OEM routing, pin multiplexing and drivers.</p>
+<div aria-label="Five-platform interface comparison table; scroll horizontally on narrow screens" class="table-scroll" role="region" tabindex="0">
+<table class="interface-table">
+<thead><tr><th scope="col">Interface</th><th scope="col"><span class="brand-dot" style="background:#a84432"></span><small>NVIDIA</small>Thor T5000</th><th scope="col"><span class="brand-dot" style="background:#c86d4c"></span><small>NVIDIA</small>AGX Orin</th><th scope="col"><span class="brand-dot" style="background:#176a65"></span><small>AMD</small>AMD X199</th><th scope="col"><span class="brand-dot" style="background:#d79638"></span><small>Intel</small>Intel Core Ultra 3</th><th scope="col"><span class="brand-dot" style="background:#527b73"></span><small>Qualcomm</small>IQ-10800</th></tr></thead>
+<tbody><tr><th scope="row">PCIe</th><td>Gen5; links up to x8</td><td>Gen4; links up to x8</td><td>16 Gen4 lanes</td><td>Gen5 x4 + Gen4 x8 (12 lanes)</td><td>Gen5; up to x16 topology</td></tr>
+<tr><th scope="row">Ethernet</th><td>4 × 25GbE (carrier-dependent)</td><td>10GbE + 1GbE</td><td>External network controller</td><td>External network controller</td><td>2 × 10GbE with TSN</td></tr>
+<tr><th scope="row">Camera / CSI</th><td>16 MIPI CSI-2 lanes; network camera options</td><td>16 MIPI CSI-2 lanes</td><td>USB / PCIe camera capture</td><td>6 MIPI C/D-PHY lanes; IPU</td><td>5 × 4-lane MIPI CSI-2</td></tr>
+<tr><th scope="row">USB</th><td>Up to 3 × USB 3.2 + 4 × USB 2.0</td><td>Up to 3 × USB 3.2 Gen2 + 4 × USB 2.0</td><td>2 × USB4 + 2 × USB 3.2 + 3 × USB 2.0</td><td>Thunderbolt 4; ports per OEM design</td><td>2 × USB 3.2 Gen2 + 1 × USB 2.0</td></tr>
+<tr><th scope="row">CAN / CAN-FD</th><td>4 CAN controllers</td><td>2 CAN controllers</td><td>External CAN controller</td><td>External CAN controller</td><td>RRD: 8 CAN-FD total*</td></tr>
+<tr><th scope="row">I²C / SPI / UART</th><td>13 / 3 / 4; pinmux-dependent</td><td>8 / 3 / 4; pinmux-dependent</td><td>Native; number per design guide</td><td>Platform- and board-dependent</td><td>Native QUP serial engines</td></tr>
+<tr><th scope="row">TSN / industrial network</th><td>Validate NIC, driver &amp; TSN profiles</td><td>Validate NIC, driver &amp; TSN profiles</td><td>External TSN-capable NIC</td><td>External TSN-capable NIC</td><td>Integrated 10GbE TSN; RRD EtherCAT</td></tr>
+<tr><th scope="row">Storage</th><td>NVMe via PCIe</td><td>64GB eMMC 5.1 + NVMe</td><td>NVMe (OEM design)</td><td>NVMe (OEM design)</td><td>UFS 4.0 + NVMe options</td></tr></tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="physical-takeaway-title" class="takeaway">
+<h2 id="physical-takeaway-title">Solution Architect's Takeaway</h2>
+<p><strong>Thor</strong> is the natural starting point for large GPU-driven robot models. <strong>Orin</strong> remains well suited to established edge vision and AMR designs. <strong>AMD and Intel</strong> suit x86-oriented compute integration, while <strong>Dragonwing</strong> emphasizes NPU, camera and robot-control connectivity. Final selection should use the same workload, camera mix and measured power budget.</p>
+</section>
+</div>
+</section>
+<footer><div class="wrap">Robin Wu · Platform &amp; Ecosystem Engineering</div></footer>
 </body>
 </html>
